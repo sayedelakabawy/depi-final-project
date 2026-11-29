@@ -45,6 +45,13 @@ services:
     volumes:
       - .:/opt/airflow/project
       - hfcache:/opt/airflow/hf-cache      # model downloaded once, reused across restarts
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
 
   dashboard:
     build:
